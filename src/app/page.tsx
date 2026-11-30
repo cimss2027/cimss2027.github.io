@@ -155,6 +155,10 @@ export default function Home() {
               <span className="text-gray-700">Submission Cycle 1 opened</span>
             </li> */}
             <li className="border-b border-gray-200 pb-3 text-sm last:border-0">
+              <span className="mb-1 block font-bold text-primary-700">Nov 30, 2026</span>
+              <span className="block text-gray-700">Technical Program Committee members updated</span>
+            </li>
+            <li className="border-b border-gray-200 pb-3 text-sm last:border-0">
               <span className="mb-1 block font-bold text-primary-700">Nov 20, 2026</span>
               <span className="block text-gray-700">The submission link has been updated. Please submit your paper through the{' '}
                   <a
@@ -233,7 +237,27 @@ export default function Home() {
       <section className="order-5 pb-20 pt-4 lg:col-start-2">
         <h3 className="section-title">Technical Program Committee</h3>
         <div className="bg-white px-4 py-2 text-sm text-gray-700 lg:text-base">
-          TBD
+          <ul className="space-y-3">
+            {[
+              ["Awais Yousaf", "Singapore University of Technology and Design, Singapore"],
+              ["Harishma Boyapally", "Singapore University of Technology and Design, Singapore"],
+              ["Jan Bauer", "Fraunhofer FKIE, Germany"],
+              ["Luis Garcia", "University of Utah, United States"],
+              ["Milad Rezaee Barzani", "University of Oxford, UK"],
+              ["Nils Ole Tippenhauer", "CISPA Helmholtz Center for Information Security, Germany"],
+              ["Shuaiting Huang", "University of Cyprus, Cyprus"],
+              ["Shushang Wen", "University of Science and Technology of China, China"],
+              ["Victor Bolbot", "Aalto University, Finland"],
+              ["Wenzhuo Yang", "Nanyang Technological University, Singapore"],
+              ["Yan Lin Aung", "University of Derby, UK"],
+              ["Ye Dong", "National University of Singapore, Singapore"],
+            ].map(([name, affiliation]) => (
+            <li key={name}>
+              <span className="font-semibold">{name}</span>
+                {", "}{affiliation}
+            </li>
+            ))}
+          </ul>
         </div>
       </section>
       </div>
