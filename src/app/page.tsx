@@ -234,32 +234,35 @@ export default function Home() {
       </section>
 
       {/* Technical Program Committee */}
-      <section className="order-5 pb-20 pt-4 lg:col-start-2">
-        <h3 className="section-title">Technical Program Committee</h3>
-        <div className="bg-white px-4 py-2 text-sm text-gray-700 lg:text-base">
-          <ul className="space-y-3">
-            {[
-              ["Awais Yousaf", "Singapore University of Technology and Design, Singapore"],
-              ["Harishma Boyapally", "Singapore University of Technology and Design, Singapore"],
-              ["Jan Bauer", "Fraunhofer FKIE, Germany"],
-              ["Luis Garcia", "University of Utah, United States"],
-              ["Milad Rezaee Barzani", "University of Oxford, UK"],
-              ["Nils Ole Tippenhauer", "CISPA Helmholtz Center for Information Security, Germany"],
-              ["Shuaiting Huang", "University of Cyprus, Cyprus"],
-              ["Shushang Wen", "University of Science and Technology of China, China"],
-              ["Victor Bolbot", "Aalto University, Finland"],
-              ["Wenzhuo Yang", "Nanyang Technological University, Singapore"],
-              ["Yan Lin Aung", "University of Derby, UK"],
-              ["Ye Dong", "National University of Singapore, Singapore"],
-            ].map(([name, affiliation]) => (
-            <li key={name}>
-              <span className="font-semibold">{name}</span>
-                {", "}{affiliation}
-            </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+        <section className="order-5 pb-20 pt-4 lg:col-start-2">
+          <div className="bg-white rounded-lg shadow-md p-8">
+            <h3 className="text-2xl font-bold text-primary-800 mb-6">
+              Technical Program Committee
+            </h3>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {[
+                ["Awais Yousaf", "Singapore University of Technology and Design, Singapore"],
+                ["Harishma Boyapally", "Singapore University of Technology and Design, Singapore"],
+                ["Jan Bauer", "Fraunhofer FKIE, Germany"],
+                ["Luis Garcia", "University of Utah, United States"],
+                ["Milad Rezaee Barzani", "University of Oxford, UK"],
+                ["Nils Ole Tippenhauer", "CISPA Helmholtz Center for Information Security, Germany"],
+                ["Shuaiting Huang", "University of Cyprus, Cyprus"],
+                ["Shushang Wen", "University of Science and Technology of China, China"],
+                ["Victor Bolbot", "Aalto University, Finland"],
+                ["Wenzhuo Yang", "Nanyang Technological University, Singapore"],
+                ["Yan Lin Aung", "University of Derby, UK"],
+                ["Ye Dong", "National University of Singapore, Singapore"],
+              ].map(([name, affiliation]) => (
+                <div key={name} className="bg-gray-50 p-3 rounded-lg">
+                  <p className="font-medium text-primary-900">{name}</p>
+                  <p className="text-sm text-gray-600">{affiliation}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   );
