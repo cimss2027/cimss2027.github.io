@@ -75,7 +75,6 @@ export default function CallForPapers() {
             </li>
             <li>The page limit is 20 pages, including references.</li>
             {/* <li>Authors of accepted papers must guarantee presentation at the workshop.</li> */}
-            <li>Authors must make a full version of their paper available online.</li>
             <li>Authors are strongly encouraged to prepare submissions in LaTeX.</li>
           </ul>
 
