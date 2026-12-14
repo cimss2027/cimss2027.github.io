@@ -1,4 +1,25 @@
 export default function Home() {
+  const submissionRounds = [
+    {
+      title: 'First Round',
+      dates: [
+        ['Submission Deadline', '18 December 2026'],
+        ['Reviews Deadline', '19 February 2027'],
+        ['Notification', '26 February 2027'],
+        ['Camera-Ready Deadline', '26 March 2027'],
+      ],
+    },
+    {
+      title: 'Second Round',
+      dates: [
+        ['Submission Deadline', '5 March 2027'],
+        ['Reviews Deadline', '7 May 2027'],
+        ['Notification', '14 May 2027'],
+        ['Camera-Ready Deadline', '11 June 2027'],
+      ],
+    },
+  ];
+
   return (
     <div className="bg-white">
       {/* Hero Section */}
@@ -71,7 +92,7 @@ export default function Home() {
       <div className="home-content mx-auto grid w-full max-w-7xl grid-cols-1 gap-x-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,4fr)]">
       {/* About Section */}
       <section className="order-2 py-10 lg:col-start-2 lg:row-start-1 lg:py-12">
-        <div>
+        <div className="bg-white rounded-lg shadow-md p-8">
           <h3 className="section-title">About the Workshop</h3>
           <div className="body-copy text-justify">
             <p className="mb-4">
@@ -93,11 +114,32 @@ export default function Home() {
         </div>
       </section>
 
-      {/* News Section */}
-      <section className="order-1 py-10 lg:col-start-1 lg:row-start-1 lg:py-12">
-        <div>
+      <aside className="order-1 space-y-10 py-10 lg:col-start-1 lg:row-start-1 lg:row-span-3 lg:py-12">
+        <section>
+          <h3 className="section-title">Important Dates</h3>
+          <p className="text-sm text-gray-700">All deadlines are 23:59:59 AoE (UTC-12).</p>
+          {submissionRounds.map((round) => (
+            <div key={round.title} className="mt-5">
+              <h4 className="mb-2 font-bold text-primary-800">{round.title}</h4>
+              <dl className="space-y-2 text-sm">
+                {round.dates.map(([event, date]) => (
+                  <div key={event}>
+                    <dt className="font-semibold text-gray-700">{event}:</dt>
+                    <dd className="text-primary-700">{date}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
+        </section>
+
+        <section>
           <h3 className="section-title">News</h3>
           <ul className="space-y-4">
+            <li className="border-b border-gray-200 pb-3 text-sm last:border-0">
+              <span className="mb-1 block font-bold text-primary-700">Dec 14, 2026</span>
+              <span className="block text-gray-700">Technical Program Committee members confirmed.</span>
+            </li>
             {/* <li className="flex flex-col sm:flex-row sm:items-center border-b border-gray-100 pb-2 last:border-0">
               <span className="font-bold text-red-600 min-w-[150px]">May 23, 2026</span>
               <span className="text-gray-700">
@@ -180,8 +222,8 @@ export default function Home() {
               <span className="block text-gray-700">Website launched</span>
             </li>
           </ul>
-        </div>
-      </section>
+        </section>
+      </aside>
 
       {/* Quick Links */}
       {/* Call for Papers and Important Dates cards are temporarily hidden. */}
@@ -201,7 +243,7 @@ export default function Home() {
       )}
 
       {/* Organizing Committee */}
-      <section className="order-4 pb-10 pt-6 lg:col-start-2">
+      <section className="order-4 my-6 min-w-0 self-start rounded-lg bg-white p-8 shadow-md lg:col-start-2">
         <h3 className="section-title">Organizing Committee</h3>
         <div className="overflow-hidden bg-white">
           <div className="overflow-x-auto">
@@ -210,22 +252,22 @@ export default function Home() {
                 <tr className="transition-colors hover:bg-primary-50">
                   <th scope="row" className="w-[24%] px-4 py-3 font-semibold text-primary-800 whitespace-nowrap">Program Chairs</th>
                   <td className="w-[25%] px-4 py-3 whitespace-nowrap">Zeyu Yang</td>
-                  <td className="px-4 py-3 whitespace-nowrap">University of Cyprus, Cyprus</td>
+                  <td className="px-4 py-3 whitespace-nowrap">University of Cyprus</td>
                 </tr>
                 <tr className="transition-colors hover:bg-primary-50">
                   <th scope="row" className="px-4 py-3" aria-label="Program Chairs"></th>
                   <td className="px-4 py-3 whitespace-nowrap">Chuadhry Mujeeb Ahmed</td>
-                  <td className="px-4 py-3 whitespace-nowrap">Newcastle University, UK</td>
+                  <td className="px-4 py-3 whitespace-nowrap">Newcastle University</td>
                 </tr>
                 <tr className="transition-colors hover:bg-primary-50">
                   <th scope="row" className="px-4 py-3 font-semibold text-primary-800 whitespace-nowrap">Web Chair</th>
                   <td className="px-4 py-3 whitespace-nowrap">Xuna Zhan</td>
-                  <td className="px-4 py-3 whitespace-nowrap">Singapore University of Technology and Design, Singapore</td>
+                  <td className="px-4 py-3 whitespace-nowrap">Singapore University of Technology and Design</td>
                 </tr>
                 <tr className="transition-colors hover:bg-primary-50">
                   <th scope="row" className="px-4 py-3 font-semibold text-primary-800 whitespace-nowrap">Publication &amp; Publicity Chair</th>
                   <td className="px-4 py-3 whitespace-nowrap">Huibin Wang</td>
-                  <td className="px-4 py-3 whitespace-nowrap">Singapore University of Technology and Design, Singapore</td>
+                  <td className="px-4 py-3 whitespace-nowrap">Singapore University of Technology and Design</td>
                 </tr>
               </tbody>
             </table>
@@ -242,18 +284,23 @@ export default function Home() {
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {[
-                ["Awais Yousaf", "Singapore University of Technology and Design, Singapore"],
-                ["Harishma Boyapally", "Singapore University of Technology and Design, Singapore"],
-                ["Jan Bauer", "Fraunhofer FKIE, Germany"],
-                ["Luis Garcia", "University of Utah, United States"],
-                ["Milad Rezaee Barzani", "University of Oxford, UK"],
-                ["Nils Ole Tippenhauer", "CISPA Helmholtz Center for Information Security, Germany"],
-                ["Shuaiting Huang", "University of Cyprus, Cyprus"],
-                ["Shushang Wen", "University of Science and Technology of China, China"],
-                ["Victor Bolbot", "Aalto University, Finland"],
-                ["Wenzhuo Yang", "Nanyang Technological University, Singapore"],
-                ["Yan Lin Aung", "University of Derby, UK"],
-                ["Ye Dong", "National University of Singapore, Singapore"],
+                ["Anna Raymaker", "Georgia Institute of Technology"],
+                ["Awais Yousaf", "Singapore University of Technology and Design"],
+                ["Denis Donadel", "Fondazione Bruno Kessler (FBK)"],
+                ["Harishma Boyapally", "Singapore University of Technology and Design"],
+                ["Jan Bauer", "Fraunhofer FKIE"],
+                ["Luis Garcia", "University of Utah"],
+                ["Milad Rezaee Barzani", "University of Oxford"],
+                ["Muhammad Shahbaz", "Aston University"],
+                ["Nils Ole Tippenhauer", "CISPA Helmholtz Center for Information Security"],
+                ["Rodrigo Roman", "University of Malaga"],
+                ["Sanaullah Jan", "Edinburgh Napier University"],
+                ["Shuaiting Huang", "University of Cyprus"],
+                ["Shushang Wen", "University of Science and Technology of China"],
+                ["Victor Bolbot", "Aalto University"],
+                ["Wenzhuo Yang", "Nanyang Technological University"],
+                ["Yan Lin Aung", "University of Derby"],
+                ["Ye Dong", "National University of Singapore"],
               ].map(([name, affiliation]) => (
                 <div key={name} className="bg-gray-50 p-3 rounded-lg">
                   <p className="font-medium text-primary-900">{name}</p>
